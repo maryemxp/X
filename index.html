@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NebulaHub - Cozy AI Companion & Study Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <div id="auth-screen" class="screen active">
+        <div class="glass-card auth-card animate-fade-in">
+            <div class="brand">
+                <div class="logo-icon">🔮</div>
+                <h1>NEBULA<span>HUB</span></h1>
+                <p>Your Cozy AI & Habit Sanctuary</p>
+            </div>
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username..." required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary glow-btn">Enter Sanctuary</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-wrapper" class="hidden">
+        
+        <header class="app-header">
+            <div class="header-logo">🔮 NebulaHub</div>
+            <div class="user-status">
+                <span id="nav-streak">🔥 0 Days</span>
+                <span id="nav-user">👤 Guest</span>
+                <button id="logout-btn" class="btn btn-sm btn-danger">Exit</button>
+            </div>
+        </header>
+
+        <div id="dashboard-screen" class="screen">
+            <div class="dashboard-grid">
+                <div class="dash-card glass-card row-trigger" data-target="sec-ai-core">
+                    <div class="card-icon">🧠</div>
+                    <h3>AI Core</h3>
+                    <p>Nutrition lens, height estimator, and smart outfit styling.</p>
+                    <span class="explore-txt">Explore →</span>
+                </div>
+                <div class="dash-card glass-card row-trigger" data-target="sec-cozy-english">
+                    <div class="card-icon">🍃</div>
+                    <h3>1-Min English Room</h3>
+                    <p>Grow your cozy virtual micro-room daily through tiny micro-lessons.</p>
+                    <span class="explore-txt">Explore →</span>
+                </div>
+                <div class="dash-card glass-card row-trigger" data-target="sec-study-play">
+                    <div class="card-icon">🎮</div>
+                    <h3>Study & Arcade</h3>
+                    <p>Beautiful Pomodoro, sliding puzzles, endless math, and AI books.</p>
+                    <span class="explore-txt">Explore →</span>
+                </div>
+                <div class="dash-card glass-card row-trigger" data-target="sec-neuro-sync">
+                    <div class="card-icon">✨</div>
+                    <h3>AI Neuro-Sync Space</h3>
+                    <p>Binaural soundscape engine and neural focus stream analyzer.</p>
+                    <span class="explore-txt">Explore →</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-ai-core" class="screen sub-screen hidden">
+            <button class="back-btn btn btn-secondary">← Back to Hub</button>
+            <h2 class="section-title">🧠 AI Core Modules</h2>
+            
+            <div class="options-menu" id="ai-core-menu">
+                <div class="opt-card glass-card sub-trigger" data-sub="ai-calorie">
+                    <h4>📸 AI Calorie Lens</h4>
+                    <p>Analyze meal photos for calories and breakdowns.</p>
+                </div>
+                <div class="opt-card glass-card sub-trigger" data-sub="ai-height">
+                    <h4>🧍 AI Height Estimator</h4>
+                    <p>Predict real height based on full-body posture.</p>
+                </div>
+                <div class="opt-card glass-card sub-trigger" data-sub="ai-outfit">
+                    <h4>🌤️ Smart Outfit Architect</h4>
+                    <p>Weather-accurate clothing and color coordination.</p>
+                </div>
+            </div>
+
+            <div class="sub-content-display hidden" id="ai-core-content">
+                <button class="inner-back-btn btn btn-sm btn-secondary">← Back to Modules</button>
+                
+                <div id="ai-calorie" class="sub-view hidden">
+                    <h3>📸 AI Calorie Lens</h3>
+                    <div class="drop-zone" id="calorie-drop">
+                        <p>Drag & drop meal image or click to upload</p>
+                        <input type="file" id="calorie-input" accept="image/*" hidden>
+                        <img id="calorie-preview" class="img-preview hidden" />
+                    </div>
+                    <button id="btn-calc-calories" class="btn btn-primary mt-1">Analyze Photo with AI</button>
+                    <div class="ai-output glass-card hidden" id="calorie-output"></div>
+                </div>
+
+                <div id="ai-height" class="sub-view hidden">
+                    <h3>🧍 AI Height Estimator</h3>
+                    <div class="drop-zone" id="height-drop">
+                        <p>Upload a full-body standing photo</p>
+                        <input type="file" id="height-input" accept="image/*" hidden>
+                        <img id="height-preview" class="img-preview hidden" />
+                    </div>
+                    <button id="btn-calc-height" class="btn btn-primary mt-1">Estimate Height</button>
+                    <div class="ai-output glass-card hidden" id="height-output"></div>
+                </div>
+
+                <div id="ai-outfit" class="sub-view hidden">
+                    <h3>🌤️ Smart Outfit Architect</h3>
+                    <div class="input-group mt-1">
+                        <label>Enter Today's Temperature (°C)</label>
+                        <input type="number" id="outfit-temp" placeholder="e.g. 22">
+                    </div>
+                    <button id="btn-calc-outfit" class="btn btn-primary">Generate Precise Style Match</button>
+                    <div class="ai-output glass-card hidden" id="outfit-output"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-cozy-english" class="screen sub-screen hidden">
+            <button class="back-btn btn btn-secondary">← Back to Hub</button>
+            
+            <div class="english-layout">
+                <div class="room-panel glass-card">
+                    <div class="room-header">
+                        <h3>My Cozy Haven</h3>
+                        <span id="room-streak">🔥 Streak: 0 days</span>
+                    </div>
+                    <div class="virtual-room" id="virtual-room">
+                        <div class="base-room-status" id="room-status-text">Room is empty and dark. Learn to decorate.</div>
+                        <div id="room-items-layer"></div>
+                        <div id="weather-effect" class="weather-layer"></div>
+                    </div>
+                </div>
+
+                <div class="lesson-panel glass-card">
+                    <div id="lang-select-view" class="flow-step">
+                        <h3>Choose your native language</h3>
+                        <p class="subtitle">The main UI remains English. Explanations will adapt.</p>
+                        <div class="lang-grid">
+                            <button class="btn btn-outline lang-opt" data-lang="Arabic">Arabic</button>
+                            <button class="btn btn-outline lang-opt" data-lang="French">French</button>
+                            <button class="btn btn-outline lang-opt" data-lang="Spanish">Spanish</button>
+                            <button class="btn btn-outline lang-opt" data-lang="Turkish">Turkish</button>
+                            <button class="btn btn-outline lang-opt" data-lang="Japanese">Japanese</button>
+                            <button class="btn btn-outline lang-opt" data-lang="Korean">Korean</button>
+                        </div>
+                    </div>
+
+                    <div id="lesson-view" class="flow-step hidden">
+                        <div class="lesson-badge">Today's 1-Min Micro-Lesson</div>
+                        <div id="lesson-carousel">
+                            </div>
+                        <button id="start-challenge-btn" class="btn btn-primary glow-btn full-w hidden">Start 20s Challenge 🔥</button>
+                    </div>
+
+                    <div id="quiz-view" class="flow-step hidden">
+                        <div class="quiz-header">
+                            <h3>20-Second Challenge</h3>
+                            <div id="quiz-timer">20s</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="quiz-progress" class="progress-bar"></div>
+                        </div>
+                        <div id="quiz-question-box" class="mt-1"></div>
+                        <div id="quiz-options" class="options-vertical mt-1"></div>
+                    </div>
+
+                    <div id="reward-view" class="flow-step hidden">
+                        <div class="reward-box-container">
+                            <div id="mystery-box" class="box-closed">📦</div>
+                            <h3 id="reward-status-title">You Passed the Challenge!</h3>
+                            <p>Tap the box to open your mystery reward.</p>
+                            <button id="claim-reward-btn" class="btn btn-primary hidden">Add to My Room ✨</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-study-play" class="screen sub-screen hidden">
+            <button class="back-btn btn btn-secondary">← Back to Hub</button>
+            <h2 class="section-title">🎮 Study & Arcade Suite</h2>
+
+            <div class="options-menu" id="study-menu">
+                <div class="opt-card glass-card sub-trigger" data-sub="study-pomodoro">
+                    <h4>⏱️ Cozy Pomodoro</h4>
+                    <p>Beautiful 25/5 focus timer with audio cues.</p>
+                </div>
+                <div class="opt-card glass-card sub-trigger" data-sub="study-puzzle">
+                    <h4>🧩 Sliding Number Puzzle</h4>
+                    <p>Rearrange blocks sequentially with increasing scales.</p>
+                </div>
+                <div class="opt-card glass-card sub-trigger" data-sub="study-math">
+                    <h4>📐 2,500+ Progressive Math Questions</h4>
+                    <p>Endless logical climb with skip capabilities.</p>
+                </div>
+                <div class="opt-card glass-card sub-trigger" data-sub="study-books">
+                    <h4>📚 AI Book Suggestion Engine</h4>
+                    <p>Select fields and curate personalized blueprints.</p>
+                </div>
+            </div>
+
+            <div class="sub-content-display hidden" id="study-content">
+                <button class="inner-back-btn btn btn-sm btn-secondary">← Back to Arcade Menu</button>
+                
+                <div id="study-pomodoro" class="sub-view hidden">
+                    <div class="pomo-container text-center">
+                        <h3 id="pomo-status">Focus Session</h3>
+                        <div class="timer-display" id="pomo-timer">25:00</div>
+                        <div class="pomo-controls">
+                            <button id="pomo-start" class="btn btn-primary">Start</button>
+                            <button id="pomo-pause" class="btn btn-secondary">Pause</button>
+                            <button id="pomo-reset" class="btn btn-outline">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="study-puzzle" class="sub-view hidden">
+                    <div class="game-header">
+                        <h3>Sliding Number Puzzle</h3>
+                        <span id="puzzle-stage">Stage: 1 (3x3 Grid)</span>
+                        <button id="puzzle-skip" class="btn btn-sm btn-outline">Skip Stage ⏭️</button>
+                    </div>
+                    <div id="puzzle-grid" class="puzzle-grid"></div>
+                </div>
+
+                <div id="study-math" class="sub-view hidden">
+                    <div class="game-header">
+                        <h3>Progressive Mathematics</h3>
+                        <span id="math-level">Question: 1/2500</span>
+                        <button id="math-skip" class="btn btn-sm btn-outline">Skip Question ⏭️</button>
+                    </div>
+                    <div class="math-card glass-card mt-1">
+                        <div id="math-question" class="math-q-text"></div>
+                        <div id="math-options" class="options-vertical mt-1"></div>
+                    </div>
+                </div>
+
+                <div id="study-books" class="sub-view hidden">
+                    <h3>AI Book Suggestion Engine</h3>
+                    <p class="subtitle">Select between 1 to 5 interest areas below:</p>
+                    <div class="fields-grid" id="book-fields-container"></div>
+                    <button id="btn-generate-books" class="btn btn-primary mt-1">Run Recommendation Engine</button>
+                    <div id="book-output" class="ai-output glass-card hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-neuro-sync" class="screen sub-screen hidden">
+            <button class="back-btn btn btn-secondary">← Back to Hub</button>
+            <div class="expert-section-intro glass-card">
+                <h2>✨ AI Neuro-Sync Workspace</h2>
+                <p>An interactive, professional productivity engine that merges Web Audio synthesis with focused ambiance tracking to maximize neuro-cognitive alignment during study hours.</p>
+            </div>
+            
+            <div class="neuro-grid mt-1">
+                <div class="glass-card ambient-mixer">
+                    <h3>🎛️ Neural Soundscape Synthesizer</h3>
+                    <p class="subtitle">Generate custom soundwaves natively in your browser.</p>
+                    
+                    <div class="control-row">
+                        <label>Alpha Binaural Beats (Deep Focus)</label>
+                        <button id="binaural-toggle" class="btn btn-sm btn-outline">Toggle Sound</button>
+                    </div>
+                    
+                    <div class="control-row mt-1">
+                        <label>Virtual Cozy Rain (White Noise Synthesizer)</label>
+                        <button id="rain-toggle" class="btn btn-sm btn-outline">Toggle Rain Noise</button>
+                    </div>
+                </div>
+
+                <div class="glass-card cognitive-tracker">
+                    <h3>📈 Neural State Estimator</h3>
+                    <p class="subtitle">Simulate real-time analysis of cognitive flow metrics based on interface interactions.</p>
+                    <div class="metric-group">
+                        <div class="metric-label">Focus Depth Index</div>
+                        <div class="progress-bar-container"><div id="metric-focus" class="progress-bar color-blue" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="metric-group mt-1">
+                        <div class="metric-label">Mental Fatigue Threshold</div>
+                        <div class="progress-bar-container"><div id="metric-fatigue" class="progress-bar color-purple" style="width: 20%;"></div></div>
+                    </div>
+                    <button id="btn-optimize-neuro" class="btn btn-primary full-w mt-1">Recalibrate Environment</button>
+                    <div id="neuro-feedback" class="ai-output glass-card hidden"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="global-toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+/* ==========================================================================
+   NEBULA HUB CSS SYSTEM - COZY GAMING / NEON MINIMALIST GLASSMORPHISM
+   ========================================================================== */
+
+:root {
+    --bg-darker: #0b0c10;
+    --bg-dark: #1f2833;
+    --glass-bg: rgba(31, 40, 51, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --text-main: #c5c6c7;
+    --text-bright: #ffffff;
+    --accent-neon-blue: #45f3ff;
+    --accent-neon-purple: #bd00ff;
+    --accent-epic: #ff007f;
+    --accent-legendary: #ffaa00;
+    --success: #00ffcc;
+    --danger: #ff3366;
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-darker);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-dark);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-neon-blue);
+}
+
+/* Utility Layout Classes */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1.25rem; }
+.full-w { width: 100%; }
+
+/* Glassmorphism Generic Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: var(--transition-smooth);
+}
+.glass-card:hover {
+    border-color: rgba(69, 243, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(69, 243, 255, 0.05);
+}
+
+/* Buttons Styling */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-neon-blue), var(--accent-neon-purple));
+    color: #000;
+    font-weight: 700;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(69, 243, 255, 0.6);
+}
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-bright);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+}
+.btn-outline:hover {
+    border-color: var(--accent-neon-blue);
+    color: var(--text-bright);
+}
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+.glow-btn {
+    animation: coreGlow 3s infinite alternate;
+}
+
+@keyframes coreGlow {
+    0% { box-shadow: 0 0 5px rgba(69, 243, 255, 0.2); }
+    100% { box-shadow: 0 0 20px rgba(189, 0, 255, 0.4); }
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--accent-neon-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.input-group input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    padding: 0.8rem;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+.input-group input:focus {
+    border-color: var(--accent-neon-blue);
+    box-shadow: 0 0 8px rgba(69, 243, 255, 0.3);
+}
+
+/* ==========================================================================
+   SCREENS & ARCHITECTURE
+   ========================================================================== */
+.screen {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.screen.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Auth View Box */
+#auth-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+.brand {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.brand h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #fff;
+}
+.brand h1 span { color: var(--accent-neon-blue); }
+
+/* Global Navigation Top Bar */
+.app-header {
+    background: rgba(11, 12, 16, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-logo {
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+}
+.user-status {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Main Dashboard Grid Menu */
+#dashboard-screen {
+    padding: 2.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+.dash-card {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.dash-card:hover {
+    transform: translateY(-5px);
+}
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+.explore-txt {
+    display: block;
+    margin-top: 1rem;
+    color: var(--accent-neon-blue);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Section Common Architectures */
+.sub-screen {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+.section-title {
+    margin: 1.5rem 0;
+    color: #fff;
+}
+.options-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+.opt-card {
+    cursor: pointer;
+}
+.opt-card:hover {
+    border-color: var(--accent-neon-purple);
+}
+
+.sub-content-display {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--glass-border);
+}
+.inner-back-btn { margin-bottom: 1.5rem; }
+
+/* ==========================================================================
+   MODULES SPECIFICS
+   ========================================================================== */
+
+/* File Uploader Dropzone */
+.drop-zone {
+    border: 2px dashed var(--glass-border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.1);
+    transition: var(--transition-smooth);
+}
+.drop-zone:hover {
+    border-color: var(--accent-neon-blue);
+}
+.img-preview {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+/* Simulated AI Output Box */
+.ai-output {
+    margin-top: 1.5rem;
+    background: rgba(69, 243, 255, 0.03);
+    border-left: 4px solid var(--accent-neon-blue);
+    white-space: pre-line;
+    animation: panelSlid-In 0.3s forwards;
+}
+
+@keyframes panelSlid-In {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   SECTION 2: COZY ENGLISH WORKSPACE SPECIFICS
+   ========================================================================== */
+.english-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+@media (max-width: 850px) {
+    .english-layout { grid-template-columns: 1fr; }
+}
+
+/* Virtual Room Window */
+.virtual-room {
+    background: #0f1115;
+    border: 2px solid rgba(255,255,255,0.03);
+    border-radius: 12px;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.base-room-status {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.9rem;
+    z-index: 1;
+}
+
+/* Abstract item blocks rendered dynamically inside the room */
+.room-item-element {
+    position: absolute;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    animation: popInItem 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popInItem {
+    from { transform: scale(0) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Weather Modification Overlays */
+.weather-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+.weather-rainy {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(20,40,80,0.3));
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+}
+.weather-rainy::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px);
+    animation: rainMotion 0.8s infinite linear;
+}
+@keyframes rainMotion {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 100px; }
+}
+
+/* Streak Deficit Ambient State */
+.room-sad {
+    filter: brightness(0.4) saturate(0.6);
+}
+
+/* Language Selection Nodes */
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+}
+
+/* Interactive Lesson Carousels */
+.word-block {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-border);
+}
+.word-block h4 {
+    font-size: 1.4rem;
+    color: var(--accent-neon-blue);
+}
+.ipa-txt {
+    color: var(--accent-neon-purple);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+.translation-txt {
+    font-size: 1.1rem;
+    color: var(--success);
+    margin: 0.3rem 0;
+}
+
+/* Timed Challenge Engine Styles */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#quiz-timer {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-epic);
+}
+.progress-bar-container {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-neon-blue);
+    transition: width 0.1s linear;
+}
+.color-blue { background: var(--accent-neon-blue); }
+.color-purple { background: var(--accent-neon-purple); }
+
+.options-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* Reward Tier Visual Effects */
+.reward-box-container {
+    text-align: center;
+    padding: 2rem 0;
+}
+#mystery-box {
+    font-size: 5rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+#mystery-box:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+.box-open-anim {
+    animation: boxShakeOpen 0.6s ease forwards;
+}
+
+@keyframes boxShakeOpen {
+    0% { transform: scale(1); }
+    20% { transform: scale(1.1) rotate(-8deg); }
+    40% { transform: scale(1.1) rotate(8deg); }
+    60% { transform: scale(1.1) rotate(-8deg); }
+    80% { transform: scale(1.1) rotate(8deg); }
+    100% { transform: scale(1.3) rotate(0); opacity: 0.3; }
+}
+
+/* Tier Specific Highlights */
+.tier-common { color: var(--text-main); }
+.tier-rare { color: var(--accent-neon-blue); text-shadow: 0 0 10px rgba(69,243,255,0.4); }
+.tier-epic { color: var(--accent-epic); text-shadow: 0 0 15px rgba(255,0,127,0.5); }
+.tier-legendary { 
+    color: var(--accent-legendary); 
+    text-shadow: 0 0 25px rgba(255,170,0,0.8);
+    animation: legendaryGlowEffect 1s infinite alternate;
+}
+
+@keyframes legendaryGlowEffect {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); filter: drop-shadow(0 0 12px var(--accent-legendary)); }
+}
+
+/* ==========================================================================
+   SECTION 3: STUDY & ARCADE SPECIFICS
+   ========================================================================== */
+
+/* Pomodoro Countdown Display */
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,255,255,0.1);
+    margin: 1.5rem 0;
+}
+.pomo-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Sliding Grid Block Puzzle Architecture */
+.puzzle-grid {
+    display: grid;
+    margin: 1.5rem auto 0 auto;
+    gap: 6px;
+    background: rgba(0,0,0,0.3);
+    padding: 8px;
+    border-radius: 12px;
+    max-width: 320px;
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+.puzzle-cell {
+    background: linear-gradient(135deg, var(--bg-dark), rgba(31,40,51,0.8));
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, transform 0.1s;
+}
+.puzzle-cell:active { transform: scale(0.95); }
+.puzzle-cell.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+/* Book Generator Fields Layout */
+.fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+.field-chip {
+    padding: 0.5rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.field-chip.selected {
+    background: rgba(189, 0, 255, 0.2);
+    border-color: var(--accent-neon-purple);
+    color: #fff;
+}
+
+/* ==========================================================================
+   SECTION 4: CUSTOM EXPERT SOUND & METRIC VIEWS
+   ========================================================================== */
+.neuro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+@media (max-width: 768px) {
+    .neuro-grid { grid-template-columns: 1fr; }
+}
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.metric-group { margin-top: 0.8rem; }
+.metric-label { font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+/* Global System Toasts */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #111;
+    border: 1px solid var(--accent-neon-blue);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 1000;
+    animation: toastSlidIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes toastSlidIn {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Global Animations Pack */
+.animate-fade-in { animation: panelSlid-In 0.4s ease forwards; }
